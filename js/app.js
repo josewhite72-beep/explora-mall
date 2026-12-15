@@ -12,6 +12,9 @@ let zonasCatalogo = [];     // de tiendas.json → zonas_mapa
 let mapReady = null;        // Promise del SVG cargado
 let pisoActual = "PB";
 const SVG_NS = "http://www.w3.org/2000/svg";
+// Westland: cada sector de color tiene su entrada del mismo número
+const SECTOR_POR_ENTRADA = { 1: "amarillo", 2: "turquesa", 3: "rojo", 4: "limon", 5: "celeste", 6: "violeta", 7: "azul" };
+const NOMBRE_SECTOR = { amarillo: "Amarillo", turquesa: "Turquesa", rojo: "Rojo", limon: "Limón", celeste: "Celeste", violeta: "Violeta", azul: "Azul" };
 
 // ===== DOM =====
 const $ = (sel) => document.querySelector(sel);
@@ -133,7 +136,13 @@ function renderList() {
       <h3>${escapeHtml(store.nombre)}</h3>
       <div class="store-meta">
         ${store.planta ? `<span class="badge badge-${store.planta.toLowerCase()}">${store.planta}</span>` : ""}
-        ${store.pasillo ? `<span class="badge badge-pasillo">${escapeHtml(store.pasillo)}</span>` : ""}
+        ${
+          store.sector
+            ? `<span class="badge badge-sector sector-${escapeHtml(store.sector)}">${escapeHtml(NOMBRE_SECTOR[store.sector] || store.sector)}</span>`
+            : store.pasillo
+            ? `<span class="badge badge-pasillo">${escapeHtml(store.pasillo)}</span>`
+            : ""
+        }
         <span>${escapeHtml(store.categoria || "")}</span>
       </div>
     </article>`
@@ -171,7 +180,15 @@ function showDetail(id) {
           : ""
       }
       ${
-        store.pasillo
+        store.sector
+          ? `<div class="detail-item">
+              <label>Sector</label>
+              <span><i class="punto-sector sector-${escapeHtml(store.sector)}"></i>${escapeHtml(etiquetaSector(store.sector))}</span>
+            </div>`
+          : ""
+      }
+      ${
+        store.pasillo && !store.sector
           ? `<div class="detail-item">
               <label>Pasillo</label>
               <span>${escapeHtml(store.pasillo)}${store.color_pasillo ? ` (${escapeHtml(store.color_pasillo)})` : ""}</span>
@@ -331,22 +348,39 @@ function setPiso(piso) {
 /**
  * Zonas del mapa de una tienda.
  * 1) Usa "zona_mapa" del JSON si existe.
- * 2) Si no, la deduce de pasillo / entrada_cercana (así las tiendas nuevas
- *    funcionan aunque nadie haya llenado zona_mapa todavía).
+ * 2) Si no, la deduce de sector / pasillo / entrada_cercana (así las tiendas
+ *    nuevas funcionan aunque nadie haya llenado zona_mapa todavía).
  */
 function zonasDeTienda(store) {
   let ids = Array.isArray(store.zona_mapa) ? store.zona_mapa.slice() : [];
   if (ids.length === 0) {
-    if (store.pasillo) {
-      const p = normalizar(store.pasillo);
-      ids.push(p === "amarillo" || p === "1" ? "pasillo-central" : `pasillo-${p}`);
-    }
+    const sector = sectorDeTienda(store);
+    if (sector) ids.push(`sector-${sector}`);
     if (store.entrada_cercana != null) {
       const e = normalizar(String(store.entrada_cercana));
-      ids.push(e === "principal" ? "entrada-principal" : `entrada-${e}`);
+      ids.push(e === "principal" ? "entrada-1" : `entrada-${e}`);
     }
   }
   return [...new Set(ids)].filter((id) => getZonaEl(id));
+}
+
+// Sector de color: campo "sector", o deducido del pasillo ("Rojo", "1"…) o de la entrada
+function sectorDeTienda(store) {
+  if (store.sector) return store.sector;
+  if (store.pasillo) {
+    const p = normalizar(store.pasillo).replace(/^pasillo-/, "");
+    if (NOMBRE_SECTOR[p]) return p;
+    const n = parseInt(p, 10);
+    if (SECTOR_POR_ENTRADA[n]) return SECTOR_POR_ENTRADA[n];
+  }
+  const e = parseInt(store.entrada_cercana, 10);
+  return SECTOR_POR_ENTRADA[e] || null;
+}
+
+function etiquetaSector(sector) {
+  if (!sector) return "";
+  const entrada = Object.keys(SECTOR_POR_ENTRADA).find((k) => SECTOR_POR_ENTRADA[k] === sector);
+  return `Sector ${NOMBRE_SECTOR[sector]}${entrada ? ` · Entrada ${entrada}` : ""}`;
 }
 
 function clearHighlight() {

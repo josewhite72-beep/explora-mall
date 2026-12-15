@@ -86,20 +86,35 @@ explora-mall/
 
 ---
 
-## Mapa interactivo (v0.2)
+## Mapa interactivo (v0.3)
 
-- El mapa (`data/mapa.svg`) se inserta **inline**, así JS puede resaltar zonas.
-- Tiene dos plantas (`<g class="piso" data-piso="PB|PA">`) con pestañas.
-- Cada zona tocable es `<g class="zona" data-zona="ID">`.
-- En `tiendas.json`, cada tienda tiene `"zona_mapa": ["ID principal", "ID secundaria"]`.
-  La primera zona lleva el marcador; las demás se resaltan también.
-- Si una tienda **no** tiene `zona_mapa`, la app la deduce de `pasillo`
-  (Rojo → `pasillo-rojo`, Amarillo/1 → `pasillo-central`) y de `entrada_cercana`
-  (3 → `entrada-3`, Principal → `entrada-principal`).
+Westland se organiza en **7 sectores de color**, cada uno con **su entrada del mismo color**
+(según el mapa público de westlandmall.com.pa, dic. 2026):
+
+| Entrada | Sector | Ancla de referencia |
+|---|---|---|
+| 1 | Amarillo | El Costo, Arrocha |
+| 2 | Turquesa | Titan |
+| 3 | Rojo | — |
+| 4 | Limón | El Fuerte & La Onda |
+| 5 | Celeste | Stevens |
+| 6 | Violeta | Conway |
+| 7 | Azul | Saks |
+
+- `data/mapa.svg` es un **dibujo propio y esquemático** (no copia el plano oficial).
+  Dos plantas (`<g class="piso" data-piso="PB|PA">`) con pestañas.
+- Zonas tocables: `<g class="zona" data-zona="ID">`. IDs: `entrada-1`…`entrada-7`,
+  `sector-amarillo`…`sector-azul`, anclas (`ancla-el-costo`, `ancla-titan`…) y `food-court-cinepolis`.
+- En `tiendas.json` cada tienda tiene `sector` y `zona_mapa` (la primera zona lleva el pin).
+- Si una tienda no tiene `zona_mapa`, la app la deduce de `sector`, `pasillo` ("Rojo", "2"…) o `entrada_cercana`.
 - Tocar una zona muestra las tiendas registradas ahí.
 
 ### Agregar una zona nueva
 1. Copia un `<g class="zona">` en el SVG, cambia `data-zona` y la posición del `<rect>`.
-2. Agrega el mismo ID a `zonas_mapa` en `tiendas.json` (con nombre y planta).
-3. Úsalo en `zona_mapa` de las tiendas que correspondan.
-4. Sube la versión de `CACHE_NAME` en `sw.js` para que los teléfonos bajen el mapa nuevo.
+2. Agrega el ID a `zonas_mapa` en `tiendas.json`.
+3. Úsalo en `zona_mapa` de las tiendas.
+4. Sube la versión de `CACHE_NAME` en `sw.js`.
+
+### Fuentes y permisos
+Se pidió a Westland (dic. 2026) su plano, directorio y autorización de uso.
+Hasta tener respuesta, no se copian sus planos SVG, fotos ni textos.

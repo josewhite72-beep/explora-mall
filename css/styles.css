@@ -638,3 +638,21 @@ body {
   margin-left: 6px;
   vertical-align: middle;
 }
+
+/* Sectores de color de Westland */
+.badge-sector { color: #fff; }
+.punto-sector {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.sector-amarillo { background: #f0dd2b; color: #3d3600; }
+.sector-turquesa { background: #56b4bc; }
+.sector-rojo { background: #d21c19; }
+.sector-limon { background: #a7be23; }
+.sector-celeste { background: #42a0cf; }
+.sector-violeta { background: #663578; }
+.sector-azul { background: #3a3b82; }

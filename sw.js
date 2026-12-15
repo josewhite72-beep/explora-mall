@@ -3,7 +3,7 @@
  * Cache simple para offline
  */
 
-const CACHE_NAME = "explora-mall-v1";
+const CACHE_NAME = "explora-mall-v2";
 const ASSETS = [
   "./",
   "./index.html",
