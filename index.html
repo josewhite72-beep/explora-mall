@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d6efd" />
+  <meta name="description" content="Busca tiendas y oriéntate en los malls de Panamá. Primer mall: Westland Premium Outlets" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Explora Mall · Westland</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <h1 class="logo">Explora <span>Mall</span> <small class="logo-mall">Westland</small></h1>
+      <button id="btn-install" class="btn-install hidden" aria-label="Instalar app">Instalar</button>
+    </div>
+  </header>
+
+  <!-- Search & Filters -->
+  <section class="search-section">
+    <div class="search-box">
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Buscar tienda, categoría..."
+        autocomplete="off"
+        enterkeyhint="search"
+      />
+      <button id="btn-clear" class="btn-clear hidden" aria-label="Limpiar búsqueda">×</button>
+    </div>
+
+    <div class="filters">
+      <select id="filter-planta" aria-label="Filtrar por planta">
+        <option value="">Todas las plantas</option>
+        <option value="PB">Planta Baja</option>
+        <option value="PA">Planta Alta</option>
+      </select>
+
+      <select id="filter-categoria" aria-label="Filtrar por categoría">
+        <option value="">Todas las categorías</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Results count -->
+  <div class="results-info">
+    <span id="results-count">Cargando...</span>
+  </div>
+
+  <!-- Main content: list + detail/map -->
+  <main class="main">
+    <!-- Store list -->
+    <section id="store-list" class="store-list" aria-label="Lista de tiendas">
+      <!-- Se llena con JS -->
+    </section>
+
+    <!-- Detail panel (mobile: full screen overlay / desktop: side) -->
+    <aside id="detail-panel" class="detail-panel hidden" aria-label="Detalle de tienda">
+      <button id="btn-close-detail" class="btn-close" aria-label="Cerrar">←</button>
+      <div id="detail-content" class="detail-content">
+        <!-- Se llena con JS -->
+      </div>
+    </aside>
+  </main>
+
+  <!-- Map toggle (mobile) -->
+  <button id="btn-map" class="btn-map" aria-label="Ver mapa">
+    <span>🗺️</span> Mapa
+  </button>
+
+  <!-- Map modal / panel -->
+  <div id="map-panel" class="map-panel hidden">
+    <div class="map-header">
+      <h2 id="map-title">Mapa esquemático</h2>
+      <button id="btn-close-map" class="btn-close" aria-label="Cerrar mapa">×</button>
+    </div>
+    <div class="map-tabs" role="tablist" aria-label="Planta">
+      <button class="map-tab activa" data-piso="PB" role="tab" aria-selected="true">Planta Baja</button>
+      <button class="map-tab" data-piso="PA" role="tab" aria-selected="false">Planta Alta</button>
+    </div>
+    <div class="map-container">
+      <div id="map-svg-host" class="map-svg-host" aria-label="Mapa esquemático de Westland Premium Outlets">
+        <p class="map-loading">Cargando mapa…</p>
+      </div>
+    </div>
+    <div id="map-sheet" class="map-sheet">
+      <p class="map-sheet-hint">Toca una zona del mapa para ver qué tiendas hay ahí.</p>
+    </div>
+    <p class="map-note">Mapa orientativo · No es un plano oficial</p>
+  </div>
+
+  <!-- Offline indicator -->
+  <div id="offline-banner" class="offline-banner hidden">
+    Estás offline · Mostrando datos guardados
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>
